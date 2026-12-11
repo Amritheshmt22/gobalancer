@@ -1,0 +1,21 @@
+{
+  "listen": ":8080",
+  "strategy": "round_robin",
+  "max_retries": 2,
+  "failure_threshold": 3,
+  "cooldown": "30s",
+  "health_check": {
+    "path": "/healthz",
+    "interval": "5s",
+    "timeout": "2s"
+  },
+  "rate_limit": {
+    "rps": 50,
+    "burst": 100
+  },
+  "backends": [
+    { "url": "http://127.0.0.1:9001", "weight": 3 },
+    { "url": "http://127.0.0.1:9002", "weight": 2 },
+    { "url": "http://127.0.0.1:9003", "weight": 1 }
+  ]
+}
